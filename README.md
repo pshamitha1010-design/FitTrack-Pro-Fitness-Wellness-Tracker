@@ -98,7 +98,7 @@ _Add your application screenshots below._
 ### 1. Dashboard
 *Displays daily fitness statistics, goal progress, and recent workouts.*
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboards.png)
 
 ### 2. Activity Tracker
 *Records daily steps and displays activity progress.*
