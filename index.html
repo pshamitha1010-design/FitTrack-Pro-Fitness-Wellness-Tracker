@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro | Fitness & Wellness</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span>✦</span> FitTrack <small>PRO</small>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-link" data-page="activity">👟 Activity Tracker</button>
+            <button class="nav-link" data-page="workouts">🏋 Workouts</button>
+            <button class="nav-link" data-page="nutrition">🥗 Nutrition</button>
+            <button class="nav-link" data-page="wellness">💧 Wellness</button>
+            <button class="nav-link" data-page="metrics">⚖ Body Metrics</button>
+            <button class="nav-link" data-page="analytics">📊 Analytics</button>
+            <button class="nav-link" data-page="goals">🎯 My Goals</button>
+            <button class="nav-link" data-page="history">📅 History</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>YOUR FITNESS JOURNEY</p>
+            <h3>Stay Consistent!</h3>
+            <p>Small steps lead to big results.</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="currentDate">Your daily fitness overview</p>
+            </div>
+            <div class="profile">
+                <span>👤</span>
+                <div>
+                    <strong>My Profile</strong>
+                    <small>Fitness Member</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <p>YOUR HEALTH, YOUR PRIORITY</p>
+                    <h1>Let's Get Moving! 💪</h1>
+                    <p>Track your activities and make every day count.</p>
+                </div>
+                <span class="banner-icon">🏃</span>
+            </div>
+
+            <div class="section-heading">
+                <h2>Today's Overview</h2>
+                <span>Daily Summary</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>👟 Steps</span>
+                    <h2 id="dashSteps">0</h2>
+                    <p>Daily movement</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🔥 Calories Burned</span>
+                    <h2 id="dashCalories">0</h2>
+                    <p>Estimated kcal</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>⏱ Active Minutes</span>
+                    <h2 id="dashMinutes">0</h2>
+                    <p>Exercise duration</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>💧 Water</span>
+                    <h2 id="dashWater">0 ml</h2>
+                    <p>Daily hydration</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h3>Weekly Activity</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Daily Step Goal</h3>
+                    <div class="goal-circle">
+                        <strong id="dashStepPercent">0%</strong>
+                    </div>
+                    <p id="dashGoalText">0 of 10,000 steps</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Workouts</h3>
+                <div id="recentWorkouts">
+                    <p class="empty-message">No workouts recorded yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY TRACKER -->
+        <section class="page" id="activity">
+            <div class="section-heading">
+                <h2>Activity Tracker</h2>
+                <span>Track your daily movement</span>
+            </div>
+
+            <div class="panel">
+                <h3>Update Daily Steps</h3>
+                <input type="number" id="stepInput" placeholder="Enter total steps">
+                <button id="stepButton">Save Steps</button>
+                <p id="stepMessage"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Step Goal Progress</h3>
+                <div class="progress-bar">
+                    <div id="stepProgress"></div>
+                </div>
+                <p id="stepProgressText">0% completed</p>
+            </div>
+        </section>
+
+        <!-- WORKOUTS -->
+        <section class="page" id="workouts">
+            <div class="section-heading">
+                <h2>Workout Manager</h2>
+                <span>Record your exercises</span>
+            </div>
+
+            <div class="panel">
+                <h3>Add New Workout</h3>
+
+                <input type="text" id="workoutName" placeholder="Workout name">
+
+                <select id="workoutType">
+                    <option value="">Select workout type</option>
+                    <option>Cardio</option>
+                    <option>Strength Training</option>
+                    <option>Yoga</option>
+                    <option>Running</option>
+                    <option>Cycling</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="number" id="workoutDuration" placeholder="Duration (minutes)">
+                <input type="number" id="workoutCalories" placeholder="Estimated calories burned">
+
+                <button id="workoutButton">Add Workout</button>
+                <p id="workoutMessage"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Workout History</h3>
+                <div id="workoutList">
+                    <p class="empty-message">No workouts added yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUTRITION -->
+        <section class="page" id="nutrition">
+            <div class="section-heading">
+                <h2>Nutrition Tracker</h2>
+                <span>Monitor your food intake</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>🔥 Calories</span>
+                    <h2 id="foodCalories">0</h2>
+                    <p>Consumed today</p>
+                </div>
+                <div class="stat-card">
+                    <span>🥚 Protein</span>
+                    <h2 id="foodProtein">0 g</h2>
+                    <p>Daily intake</p>
+                </div>
+                <div class="stat-card">
+                    <span>🍞 Carbs</span>
+                    <h2 id="foodCarbs">0 g</h2>
+                    <p>Daily intake</p>
+                </div>
+                <div class="stat-card">
+                    <span>🥑 Fat</span>
+                    <h2 id="foodFat">0 g</h2>
+                    <p>Daily intake</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Add Food Entry</h3>
+                <input type="text" id="foodName" placeholder="Food name">
+                <input type="number" id="foodCalorieInput" placeholder="Calories">
+                <input type="number" id="foodProteinInput" placeholder="Protein (g)">
+                <input type="number" id="foodCarbsInput" placeholder="Carbs (g)">
+                <input type="number" id="foodFatInput" placeholder="Fat (g)">
+                <button id="foodButton">Add Food</button>
+                <p id="foodMessage"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Today's Food Log</h3>
+                <div id="foodList">
+                    <p class="empty-message">No food entries yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WELLNESS -->
+        <section class="page" id="wellness">
+            <div class="section-heading">
+                <h2>Wellness Tracker</h2>
+                <span>Hydration and sleep</span>
+            </div>
+
+            <div class="panel">
+                <h3>💧 Water Intake</h3>
+                <p id="waterTotal">0 ml consumed</p>
+                <button id="addWater">+ 250 ml</button>
+                <button id="resetWater" class="secondary-button">Reset Today</button>
+            </div>
+
+            <div class="panel">
+                <h3>🌙 Sleep Tracker</h3>
+                <input type="number" id="sleepInput" placeholder="Hours slept" min="0" max="24" step="0.5">
+                <button id="sleepButton">Save Sleep</button>
+                <p id="sleepResult">No sleep record yet.</p>
+            </div>
+        </section>
+
+        <!-- BODY METRICS -->
+        <section class="page" id="metrics">
+            <div class="section-heading">
+                <h2>Body Metrics</h2>
+                <span>Monitor your measurements</span>
+            </div>
+
+            <div class="panel">
+                <h3>Calculate BMI</h3>
+                <input type="number" id="weightInput" placeholder="Weight (kg)" step="0.1">
+                <input type="number" id="heightInput" placeholder="Height (cm)" step="0.1">
+                <button id="bmiButton">Calculate BMI</button>
+                <div id="bmiResult"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Weight History</h3>
+                <div id="weightHistory">
+                    <p class="empty-message">No weight records yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="page" id="analytics">
+            <div class="section-heading">
+                <h2>Fitness Analytics</h2>
+                <span>Understand your progress</span>
+            </div>
+
+            <div class="panel">
+                <h3>Weekly Steps</h3>
+                <canvas id="weeklyChart"></canvas>
+            </div>
+
+            <div class="panel">
+                <h3>Workout Distribution</h3>
+                <canvas id="workoutChart"></canvas>
+            </div>
+        </section>
+
+        <!-- GOALS -->
+        <section class="page" id="goals">
+            <div class="section-heading">
+                <h2>My Fitness Goals</h2>
+                <span>Set your personal targets</span>
+            </div>
+
+            <div class="panel">
+                <h3>Daily Step Goal</h3>
+                <input type="number" id="goalInput" placeholder="Enter step goal">
+                <button id="goalButton">Save Goal</button>
+                <p id="goalMessage"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Goal Achievement</h3>
+                <div class="progress-bar">
+                    <div id="goalProgress"></div>
+                </div>
+                <p id="goalProgressText">0% completed</p>
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+         <div class="history-filters">
+    <button class="active" data-history-filter="all">All</button>
+    <button data-history-filter="workouts">Workouts</button>
+    <button data-history-filter="nutrition">Nutrition</button>
+    <button data-history-filter="activity">Activity</button>
+    <button data-history-filter="wellness">Wellness</button>
+</div>
+
+<div id="historyList"></div>
+        <section class="page" id="history">
+            <div class="section-heading">
+                <h2>Activity History</h2>
+                <span>Your recorded fitness activities</span>
+            </div>
+
+            <div class="panel">
+                <h3>Workout Records</h3>
+                <div id="historyList">
+                    <p class="empty-message">No activity history available.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 FitTrack Pro | Build Healthy Habits Every Day 💚</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
