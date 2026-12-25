@@ -154,7 +154,56 @@ _Add your application screenshots below._
 **Shamitha Prabhu**
 
 B.Tech – Artificial Intelligence and Data Science
-
 ## 📄 License
 
 This project is created for educational and learning purposes.
+
+## 📸 FitTrack Pro – Application Screenshots
+
+### 1. Dashboard
+*Displays daily fitness statistics, step progress, calories burned, workout duration, and recent activities.*
+
+![Dashboard](screenshots/dashboards.png)
+
+### 2. Activity Tracker
+*Allows users to record daily steps and monitor their activity progress.*
+
+![Activity Tracker](screenshots/activity.png)
+
+### 3. Workout Tracker
+*Enables users to add workouts, record exercise duration, and track calories burned.*
+
+![Workout Tracker](screenshots/workouts.png)
+
+### 4. Nutrition Tracker
+*Tracks daily food intake, calories, protein, carbohydrates, and fat.*
+
+![Nutrition Tracker](screenshots/nutrition.png)
+
+### 5. Wellness Tracker
+*Helps users monitor daily water consumption and sleep duration.*
+
+![Wellness Tracker](screenshots/wellness.png)
+
+### 6. Body Metrics
+*Calculates BMI and maintains a record of weight measurements.*
+
+![Body Metrics](screenshots/metrics.png)
+
+### 7. Analytics Dashboard
+*Visualizes weekly step activity and workout distribution through interactive charts.*
+
+![Analytics](screenshots/analytics.png)
+
+### 8. Personal Goals
+*Allows users to set daily fitness targets and monitor goal completion.*
+
+![Personal Goals](screenshots/goals.png)
+
+### 9. Activity History
+*Displays saved workout, nutrition, activity, and wellness records with category filters.*
+
+![Activity History](screenshots/historys.png)
+
+
+
