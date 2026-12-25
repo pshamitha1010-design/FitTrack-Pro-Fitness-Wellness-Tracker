@@ -138,7 +138,7 @@ _Add your application screenshots below._
 ### 9. Activity History
 *Shows saved fitness records with category filters.*
 
-![History](screenshots/history.png)
+![History](screenshots/historys.png)
 
 ## 🔮 Future Enhancements
 
